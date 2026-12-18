@@ -182,3 +182,21 @@ body.drawer:not(.navtop) .scrim{display:block;position:fixed;inset:59px 0 0;z-in
 .me:hover{background:var(--fill)}
 .invite{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .invite input{flex:1;min-width:220px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;font-size:16px}
+/* ---------- respostas nos tópicos ---------- */
+.rbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.thread{margin-top:12px;display:grid;gap:4px}
+.reply{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:var(--fill)}
+.reply.unread{box-shadow:inset 3px 0 0 var(--blue)}
+.reply .av{width:28px;height:28px;font-size:11px}
+.reply .rb{flex:1}
+.reply .rh{display:flex;align-items:center;gap:8px;font-size:14px}
+.reply .rh .meta{color:var(--sub);font-size:12px}
+.reply .rh .icon-btn{margin-left:auto;width:30px;height:30px}
+.reply .body{font-size:15px}
+.rform{display:flex;gap:10px;align-items:flex-end;margin-top:8px}
+.rform textarea{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;font-size:15px;resize:vertical;min-height:44px}
+/* ---------- seleção de setores ---------- */
+.setchk{display:flex;flex-wrap:wrap;gap:8px}
+.chip-chk{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:980px;background:var(--fill);font-size:14px;cursor:pointer;border:1px solid transparent}
+.chip-chk input{width:16px;height:16px;margin:0}
+.chip-chk.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card))}
