@@ -20,6 +20,8 @@ Os nomes dos menus podem mudar um pouco com o tempo; procure pelo termo entre as
 2. Copie todo o conteúdo de [`supabase/migrations/20261218120000_portal.sql`](../supabase/migrations/20261218120000_portal.sql), cole e clique em **"Run"**. Deve aparecer "Success".
 3. Abra outra query, cole o conteúdo de [`supabase/migrations/20261218120100_dados_iniciais.sql`](../supabase/migrations/20261218120100_dados_iniciais.sql) e clique em **"Run"**.
    Isso cria os 5 canais, as 2 publicações de exemplo e as políticas (1 publicada e 4 modelos em rascunho).
+4. Por último, rode [`supabase/migrations/20261218140000_respostas_setores.sql`](../supabase/migrations/20261218140000_respostas_setores.sql)
+   (respostas nos tópicos e setores por pessoa).
 
 > Quem usa a linha de comando do Supabase pode fazer o mesmo com `supabase link` e `supabase db push`.
 
@@ -115,7 +117,26 @@ onde o dono pode torná-la administradora ou remover o acesso.
 - **Esqueceu a senha?** Na tela de login, "Esqueci a senha" envia um link; depois de entrar, clique no seu nome
   no canto superior direito (Minha conta) e defina uma nova senha.
 
-## 6. Domínio próprio (opcional)
+## 6. Setores: quem vê o quê
+
+Em **Administração**:
+
+- **Setores:** a lista de setores da empresa. Dá para adicionar novos (ex.: Qualidade) e excluir os que não usam.
+- **Pessoas e administradores → Setores:** marque um ou mais setores para cada pessoa. Só administradores mudam isso.
+  Quem ainda não tem setor vê só o que é da empresa toda.
+- **Canais → Editar → Quem vê este canal:** marque os setores. Sem nenhum marcado, o canal é da empresa toda.
+- **Políticas → Editar → Vale para:** idem. O painel de adesão conta só as pessoas desses setores.
+
+Regras fixas: o **Almoxarifado** cria pedidos de compras; **Almoxarifado e Compras** veem todos os pedidos;
+cada pessoa vê também os pedidos que criou e os pedidos do seu setor solicitante. Administradores veem tudo.
+Essas regras valem no banco (RLS), não só na tela.
+
+## 7. Atualizar um portal que já está no ar
+
+Quando chegar uma nova migração em `supabase/migrations`, rode **só o arquivo novo** no SQL Editor
+(os anteriores já foram aplicados) e depois faça o merge do PR. A Vercel publica sozinha.
+
+## 8. Domínio próprio (opcional)
 
 1. Na Vercel: **Project → "Settings" → "Domains"** → adicione `portal.suaempresa.com.br`.
 2. No provedor do domínio (Registro.br, Cloudflare etc.), crie o registro **CNAME** que a Vercel mostrar.

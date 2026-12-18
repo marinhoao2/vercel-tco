@@ -35,11 +35,14 @@ npm run dev                  # http://localhost:3000
 
 | Ação | Quem |
 | --- | --- |
-| Ver canais, publicações, pedidos e políticas publicadas | Pessoas convidadas com perfil completo |
+| Ver canais e políticas | Pessoas dos setores marcados neles (sem setor marcado = empresa toda) |
+| Ver pedidos | Admins, quem criou, Almoxarifado, Compras e o setor solicitante |
+| Responder tópicos | Quem vê o canal |
+| Definir os setores das pessoas, canais e políticas | Administradores |
 | Publicar | Todos no canal "todos publicam"; só administradores nos demais |
 | Fixar publicações, gerenciar canais e políticas, mudar status de pedido | Administradores |
-| Criar pedido de compra | Setor Almoxarifado e administradores |
-| Excluir publicação | Autor ou administrador |
+| Criar pedido de compra | Quem tem o setor Almoxarifado e administradores |
+| Excluir publicação ou resposta | Autor ou administrador |
 | Excluir pedido | Administrador, ou o autor enquanto estiver "Aberto" |
 | Tornar alguém administrador, remover pessoas, mudar o nome da empresa | Dono do portal |
 | Registrar ciência de uma política | Somente a própria pessoa (ninguém registra ou apaga por outra) |
